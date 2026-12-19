@@ -35,6 +35,10 @@ const T = {
     closed: "Suljettu",
     opens: "Aukeaa {t}",
     closed_week: "Ei aukioloaikoja tiedossa",
+    night_title: "Nyt on kiinni",
+    night_text: "Aukeaa {t}. Tervetuloa silloin!",
+    soon_title: "Kohta aukeaa!",
+    soon_text: "Ovet aukeavat klo {t}, noin {n} min päästä. Jonoon pääsee, kun liike aukeaa.",
     barbers_title: "Parturit",
     barber_wait: "jono {n} min",
     barber_free: "vapaana",
@@ -91,6 +95,10 @@ const T = {
     closed: "Closed",
     opens: "Opens {t}",
     closed_week: "No opening hours known",
+    night_title: "Closed for now",
+    night_text: "Opens {t}. See you then!",
+    soon_title: "Opening soon!",
+    soon_text: "Doors open at {t}, in about {n} min. The queue opens with the shop.",
     barbers_title: "Barbers",
     barber_wait: "queue {n} min",
     barber_free: "free",
@@ -241,11 +249,11 @@ function openStatus(shop, now = new Date()) {
     const soon = closes - minutes <= 30 || shop.closing_soon;
     return { open: true, soon, text: t(soon ? "closing_soon" : "open_now", { t: clock(today.close) }) };
   }
-  if (today && minutes < opens) return { open: false, text: t("opens", { t: clock(today.open) }) };
+  if (today && minutes < opens) return { open: false, opensIn: opens - minutes, at: clock(today.open), when: `${t("today")} ${clock(today.open)}`, text: t("opens", { t: clock(today.open) }) };
   const next = days.slice(1).find((d) => d.hours);
   if (!next) return { open: false, text: t("closed_week") };
   const when = next.i === 1 ? `${t("tomorrow")} ${clock(next.hours.open)}` : `${shortWeekday(next)} ${clock(next.hours.open)}`;
-  return { open: false, text: `${t("closed")} · ${t("opens", { t: when })}` };
+  return { open: false, when, text: `${t("closed")} · ${t("opens", { t: when })}` };
 }
 
 function level(shop) {
@@ -476,7 +484,8 @@ function renderShop(data, { stale = false, offline = false } = {}) {
   const scrollY = window.scrollY;
   const openDetails = new Set([...app.querySelectorAll("details[open]")].map((d) => d.dataset.key));
 
-  const hero = h(
+  const asleep = !status.open && !queueOpen;
+  const hero = asleep ? closedHero(status) : h(
     "section",
     { class: `hero ${lvl}` },
     h(
@@ -518,9 +527,9 @@ function renderShop(data, { stale = false, offline = false } = {}) {
       ),
     ),
     hero,
-    stats,
+    asleep ? null : stats,
     join,
-    barbersSection(s),
+    asleep ? null : barbersSection(s),
     hoursSection(s),
     contactSection(s),
     pricesSection(s, openDetails),
@@ -531,6 +540,23 @@ function renderShop(data, { stale = false, offline = false } = {}) {
     footer(),
   );
   window.scrollTo(0, scrollY);
+}
+
+const OPENING_SOON_MIN = 60;
+
+/** Closed: a night scene, or a sunrise when the doors open within the hour. */
+function closedHero(status) {
+  const soon = status.opensIn !== undefined && status.opensIn <= OPENING_SOON_MIN;
+  const lines = soon
+    ? [t("soon_title"), t("soon_text", { t: status.at, n: status.opensIn })]
+    : [t("night_title"), status.when ? t("night_text", { t: status.when }) : t("closed_week")];
+  return h(
+    "section",
+    { class: `scene ${soon ? "dawn" : "night"}` },
+    h("img", { src: soon ? "opening.svg" : "closed.svg", alt: "", width: 320, height: 180 }),
+    h("p", { class: "scene-title" }, lines[0]),
+    h("p", { class: "scene-text" }, lines[1]),
+  );
 }
 
 function firstName(name) {

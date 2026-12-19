@@ -531,3 +531,42 @@ footer {
 .picker-buttons > * {
   flex: 1;
 }
+
+/* closed: night scene, opening soon: sunrise */
+.scene {
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.scene img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.scene.night {
+  background: linear-gradient(180deg, #1e1b4b 0%, #111827 100%);
+  color: #f4f4f5;
+}
+
+.scene.dawn {
+  background: linear-gradient(180deg, #fff7ed 0%, #fde68a 100%);
+  color: #1c1917;
+}
+
+.scene-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.scene-text {
+  opacity: 0.85;
+  max-width: 30ch;
+}

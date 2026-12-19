@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-hidden="true">
+  <style>
+    .stripes { animation: up 2.4s linear infinite; }
+    .rays { transform-origin: 160px 160px; animation: spin 24s linear infinite; }
+    .sp { animation: sp 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sp2 { animation-delay: .9s; }
+    .sp3 { animation-delay: 1.7s; }
+    .snip { transform-box: fill-box; transform-origin: 30% 50%; animation: snip 1.6s ease-in-out infinite; }
+    @keyframes up { from { transform: translateY(0); } to { transform: translateY(-24px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes sp { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+    @keyframes snip { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(-14deg); } }
+    @media (prefers-reduced-motion: reduce) { .stripes, .rays, .sp, .snip { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="pole"><rect x="146" y="54" width="28" height="92" rx="4"/></clipPath>
+    <radialGradient id="glow" cx="50%" cy="100%" r="70%">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- sunrise -->
+  <ellipse cx="160" cy="160" rx="150" ry="110" fill="url(#glow)"/>
+  <g class="rays" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" opacity=".75">
+    <path d="M160 70v-14M224 96l10-10M96 96l-10-10M250 160h14M70 160h-14M206 78l6-12M114 78l-6-12M240 122l12-6M80 122l-12-6"/>
+  </g>
+  <path d="M100 160a60 60 0 0 1 120 0z" fill="#fbbf24"/>
+  <!-- ground -->
+  <rect x="40" y="160" width="240" height="3" rx="1.5" fill="#16a34a" opacity=".6"/>
+  <!-- barber pole, spinning -->
+  <rect x="150" y="146" width="20" height="14" rx="2" fill="#3f3f46"/>
+  <g clip-path="url(#pole)">
+    <rect x="146" y="54" width="28" height="92" fill="#fff"/>
+    <g class="stripes">
+      <g fill="#ef4444">
+        <path d="M130 70l60-26v8l-60 26z"/><path d="M130 94l60-26v8l-60 26z"/><path d="M130 118l60-26v8l-60 26z"/>
+        <path d="M130 142l60-26v8l-60 26z"/><path d="M130 166l60-26v8l-60 26z"/><path d="M130 190l60-26v8l-60 26z"/>
+      </g>
+      <g fill="#2563eb">
+        <path d="M130 82l60-26v5l-60 26z"/><path d="M130 106l60-26v5l-60 26z"/><path d="M130 130l60-26v5l-60 26z"/>
+        <path d="M130 154l60-26v5l-60 26z"/><path d="M130 178l60-26v5l-60 26z"/><path d="M130 202l60-26v5l-60 26z"/>
+      </g>
+    </g>
+    <rect x="146" y="54" width="9" height="92" fill="#fff" opacity=".3"/>
+  </g>
+  <rect x="142" y="46" width="36" height="10" rx="5" fill="#3f3f46"/>
+  <circle cx="160" cy="40" r="7" fill="#16a34a"/>
+  <rect x="142" y="144" width="36" height="6" rx="3" fill="#3f3f46"/>
+  <!-- scissors -->
+  <g transform="translate(212 104) rotate(-20)" fill="none" stroke="#3f3f46" stroke-width="4" stroke-linecap="round">
+    <circle cx="0" cy="0" r="7"/>
+    <circle cx="0" cy="22" r="7"/>
+    <path d="M6 4l34 14"/>
+    <path class="snip" d="M6 18l34-14"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#16a34a">
+    <path class="sp" d="M96 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path class="sp sp2" d="M236 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <path class="sp sp3" d="M112 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+</svg>
