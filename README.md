@@ -26,7 +26,7 @@ Yhden M Room -liikkeen jonotilanne puhelimen kotinäytöllä. Valitse liike kerr
 
 ## Tallenna kotinäytölle
 
-1. Avaa https://pilcq.github.io/mroom-app/ ja valitse liike (haku tai **Lähimmät ensin**).
+1. Avaa https://pilcq.github.io/mroom-app/ ja valitse kaupunki ja liike, tai napauta **Lähin liike**, joka valitsee lähimmän liikkeen puhelimen sijainnin perusteella.
 2. **iPhone:** Safarissa Jaa-painike → **Lisää Koti-valikkoon**.
    **Android:** sivun **Asenna**-painike tai Chromen valikko → **Lisää aloitusnäytölle**.
 3. Kuvake avaa aina valitsemasi liikkeen. Liikkeen tunnus on osoitteessa (`?shop=72`), ja jokaisella liikkeellä on oma sovellusmanifestinsa, joten voit tallentaa useamman liikkeen omiksi kuvakkeikseen.

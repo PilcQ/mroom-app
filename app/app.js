@@ -13,11 +13,14 @@ const T = {
     loading: "Ladataan…",
     pick_title: "Valitse M Room -liike",
     pick_intro: "Valitse liike. Kun tallennat sivun kotinäytölle, se aukeaa aina tämän liikkeen tietoihin.",
-    search: "Hae liikettä",
-    nearest: "Lähimmät ensin",
+    nearest: "Lähin liike",
+    nearest_found: "Lähin: {shop}, {km}",
+    city: "Kaupunki",
+    shop: "Liike",
+    show_queue: "Näytä jono",
+    cancel: "Peruuta",
     locating: "Haetaan sijaintia…",
     no_location: "Sijaintia ei saatu.",
-    no_match: "Ei osumia.",
     change: "Vaihda liike",
     refresh: "Päivitä",
     min: "min",
@@ -66,11 +69,14 @@ const T = {
     loading: "Loading…",
     pick_title: "Choose an M Room shop",
     pick_intro: "Pick a shop. When you add the page to your home screen, it always opens this shop.",
-    search: "Search shops",
-    nearest: "Nearest first",
+    nearest: "Nearest shop",
+    nearest_found: "Nearest: {shop}, {km}",
+    city: "City",
+    shop: "Shop",
+    show_queue: "Show queue",
+    cancel: "Cancel",
     locating: "Locating…",
     no_location: "Location not available.",
-    no_match: "No matches.",
     change: "Change shop",
     refresh: "Refresh",
     min: "min",
@@ -344,63 +350,79 @@ async function showPicker() {
     return;
   }
   const shops = data.shops.slice().sort((a, b) => a.city.localeCompare(b.city, "fi") || a.name.localeCompare(b.name, "fi"));
+  const cities = [...new Set(shops.map((s) => s.city))];
+  const current = localStorage.getItem(STORE_KEY);
+  const currentShop = shops.find((s) => String(s.id) === current);
   let origin = null;
 
-  const list = h("ul", { class: "pick-list" });
-  const search = h("input", { type: "search", placeholder: t("search"), "aria-label": t("search"), autocomplete: "off" });
+  const citySel = h("select", { id: "city" }, cities.map((c) => h("option", { value: c }, c)));
+  const shopSel = h("select", { id: "shop" });
   const status = h("p", { class: "hint", role: "status" });
-  const nearBtn = h("button", { type: "button", class: "ghost" }, t("nearest"));
+  const nearBtn = h("button", { type: "button", class: "ghost near" }, `📍 ${t("nearest")}`);
+  const okBtn = h("button", { type: "button" }, t("show_queue"));
 
-  const render = () => {
-    const q = search.value.trim().toLowerCase();
-    let rows = shops.filter((s) => !q || `${s.city} ${s.name} ${s.address}`.toLowerCase().includes(q));
-    if (origin) {
-      rows = rows
-        .map((s) => ({ s, km: s.lat && s.lon ? distanceKm(origin, s) : Infinity }))
-        .sort((a, b) => a.km - b.km)
-        .map(({ s, km }) => Object.assign({}, s, { km }));
-    }
-    list.replaceChildren(
-      ...rows.map((s) => {
-        const lvl = level(s);
-        return h(
-          "li",
-          {},
-          h(
-            "a",
-            { href: `?shop=${s.id}`, class: `pick ${lvl}` },
-            h("span", { class: "pick-name" }, h("strong", {}, `${s.city}, ${s.name}`), h("small", {}, [s.address, Number.isFinite(s.km) ? formatKm(s.km) : null].filter(Boolean).join(" · "))),
-            h("span", { class: "pick-wait" }, lvl === "none" ? "–" : `${s.wait} ${t("min")}`),
-          ),
-        );
-      }),
-    );
-    if (!rows.length) list.append(h("li", { class: "hint" }, t("no_match")));
+  const km = (s) => (origin && s.lat && s.lon ? distanceKm(origin, s) : null);
+  const label = (s) => {
+    const parts = [s.name];
+    const d = km(s);
+    if (d !== null) parts.push(formatKm(d));
+    parts.push(level(s) === "none" ? t("closed").toLowerCase() : `${s.wait} ${t("min")}`);
+    return parts.join(" · ");
+  };
+  const fillShops = (selectId) => {
+    const rows = shops.filter((s) => s.city === citySel.value);
+    shopSel.replaceChildren(...rows.map((s) => h("option", { value: s.id, selected: String(s.id) === String(selectId) }, label(s))));
+  };
+  const cityLabel = (c) => {
+    if (!origin) return c;
+    const d = Math.min(...shops.filter((s) => s.city === c).map((s) => km(s) ?? Infinity));
+    return Number.isFinite(d) ? `${c} · ${formatKm(d)}` : c;
   };
 
-  search.addEventListener("input", render);
+  citySel.addEventListener("change", () => fillShops());
+  okBtn.addEventListener("click", () => {
+    if (shopSel.value) location.href = `?shop=${shopSel.value}`;
+  });
   nearBtn.addEventListener("click", () => {
+    if (!navigator.geolocation) return (status.textContent = t("no_location"));
     status.textContent = t("locating");
-    navigator.geolocation?.getCurrentPosition(
+    navigator.geolocation.getCurrentPosition(
       (pos) => {
         origin = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        status.textContent = "";
-        render();
+        const nearest = shops.filter((s) => s.lat && s.lon).sort((a, b) => km(a) - km(b))[0];
+        // Cities nearest first, so the next closest options are at the top.
+        const ordered = cities.slice().sort((a, b) => {
+          const da = Math.min(...shops.filter((s) => s.city === a).map((s) => km(s) ?? Infinity));
+          const db = Math.min(...shops.filter((s) => s.city === b).map((s) => km(s) ?? Infinity));
+          return da - db;
+        });
+        citySel.replaceChildren(...ordered.map((c) => h("option", { value: c }, cityLabel(c))));
+        if (nearest) citySel.value = nearest.city;
+        fillShops(nearest?.id);
+        status.textContent = nearest ? t("nearest_found", { shop: `${nearest.city}, ${nearest.name}`, km: formatKm(km(nearest)) }) : "";
       },
       () => (status.textContent = t("no_location")),
-      { timeout: 10000, maximumAge: 600000 },
+      { timeout: 10000, maximumAge: 300000, enableHighAccuracy: false },
     );
   });
+
+  if (currentShop) citySel.value = currentShop.city;
+  fillShops(currentShop?.id);
 
   setView(
     h("header", { class: "top" }, h("p", { class: "brand" }, "M Room"), h("h1", {}, t("pick_title"))),
     h("p", { class: "intro" }, t("pick_intro")),
-    h("div", { class: "pick-tools" }, search, nearBtn),
-    status,
-    list,
+    h(
+      "section",
+      { class: "panel picker" },
+      nearBtn,
+      status,
+      h("label", {}, h("span", {}, t("city")), citySel),
+      h("label", {}, h("span", {}, t("shop")), shopSel),
+      h("div", { class: "picker-buttons" }, currentShop ? h("a", { class: "button ghost", href: `?shop=${currentShop.id}` }, t("cancel")) : null, okBtn),
+    ),
     footer(),
   );
-  render();
 }
 
 function distanceKm(a, b) {
