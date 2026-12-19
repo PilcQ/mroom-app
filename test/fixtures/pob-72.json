@@ -1,0 +1,289 @@
+{
+ "phone": "0503049899",
+ "email": "riihimaki@mroom.fi",
+ "postoffice": "Riihimäki",
+ "details": "M Room Riihimäki on ilman ajanvarausta toimiva parturi miehille.Palveluihin kuuluu hiustenleikkaukset, miehiset värjäykset sekä parranajot.Liikkeemme löydät Keskuskadulta osuuspankkia vastapäätä. Autolla saapuessasi, voit jättää sen näppärästi parkkiin kadun varrelle tai Granitin aukiolle.Tervetuloa parturiin!",
+ "postalcode": "11100",
+ "address": "Keskuskatu 9 A 1",
+ "city": "Riihimäki",
+ "closing_soon": false,
+ "id": 72,
+ "image": "https://suomi.mroompos.com/files/pob_images/Riihim%C3%A4ki-2.jpg",
+ "location": {
+  "latitude": "60.738494",
+  "longitude": "24.773446"
+ },
+ "name": "Keskuskatu",
+ "open": true,
+ "open_times": [
+  {
+   "open": "10:00:00",
+   "close": "18:00:00",
+   "weekday": "monday"
+  },
+  {
+   "open": "10:00:00",
+   "close": "18:00:00",
+   "weekday": "tuesday"
+  },
+  {
+   "open": "10:00:00",
+   "close": "18:00:00",
+   "weekday": "wednesday"
+  }
+ ],
+ "queue_info": {
+  "queue_employees": 2,
+  "clients_in_queue": "7",
+  "clients_in_service": "2"
+ },
+ "queue_state": "open",
+ "service_time_estimates": [
+  {
+   "count": 0,
+   "created": "2026-12-19T12:00:00",
+   "global_type": "gold",
+   "overtime": false,
+   "priority": 2,
+   "time": "2026-12-19T12:00:00",
+   "wait_time": 137
+  }
+ ],
+ "shortest_queue": {
+  "barber": {
+   "id": 851298,
+   "name": "Annika Turpeinen",
+   "description": "",
+   "has_image": true,
+   "has_avatar": false,
+   "image": "https://suomi.mroompos.com/files/mroom/userPhoto/851298.png",
+   "avatar": "",
+   "avatar_active": false
+  },
+  "wait_time": 136
+ },
+ "extra_services": [],
+ "service_groups": [
+  {
+   "details": "Erikoispalvelut.",
+   "display_order": 8,
+   "id": 45,
+   "immaterial": true,
+   "parent": 3,
+   "title": "M SPECIAL SERVICES"
+  },
+  {
+   "details": "Hiustenleikkaukset jäsenille. Palvelut sisältävät aina alkukonsultoinnin, hiustenpesun, hiuspohjan hieronnan, kasvojen pikakosteutuksen, hiustenleikkauksen ja viimeistelyn kotihoito-ohjeineen.  Jäsenenä olet oikeutettu kahviin tai lämpimään juomaan sekä virvoitusjuomaan.",
+   "display_order": 3,
+   "id": 102,
+   "immaterial": true,
+   "parent": 98,
+   "title": "M CUT MEMBER"
+  },
+  {
+   "details": "Hiustenleikkaukset ei-jäsenille. Palvelut sisältävät aina alkukonsultoinnin, hiustenpesun, hiuspohjan hieronnan, kasvojen pikakosteutuksen, hiustenleikkauksen ja viimeistelyn kotihoito-ohjeineen. Tarjoamme kaikille asiakkaille kahvin tai lämpimän juoman veloituksetta.",
+   "display_order": 1,
+   "id": 105,
+   "immaterial": true,
+   "parent": 98,
+   "title": "M CUT"
+  },
+  {
+   "details": "Parranmuotoilu- ja parranajopalvelut.\r\n(Partapalvelut opiskelijoille opiskelijakortilla ma-ke -10%)",
+   "display_order": 5,
+   "id": 99,
+   "immaterial": true,
+   "parent": 3,
+   "title": "M BEARD AND SHAVE"
+  },
+  {
+   "details": "",
+   "display_order": 1,
+   "id": 3,
+   "immaterial": true,
+   "parent": null,
+   "title": "Services"
+  },
+  {
+   "details": "Hiusten värjäykset, vaalennukset, raidoitukset sekä harmaiden sävytykset. Väripalvelun voit yhdistää myös muihin palveluihin. Värikäsittelyiden hinnat alkaen hintoja. Lopullinen hinta määräytyy hiusten pituudesta ja käytetystä väritekniikasta.",
+   "display_order": 4,
+   "id": 100,
+   "immaterial": true,
+   "parent": 3,
+   "title": "M COLOR"
+  }
+ ],
+ "services": [
+  {
+   "id": 93,
+   "title": "Hiustatuointi™",
+   "price": 1000,
+   "duration": 10,
+   "display_order": 13,
+   "details": "Hiustatuointi lyhyeksi leikattuun hiukseen.",
+   "group_id": 45
+  },
+  {
+   "id": 129,
+   "title": "Parran väri",
+   "price": 3000,
+   "duration": 30,
+   "display_order": 10,
+   "details": "",
+   "group_id": 99
+  },
+  {
+   "id": 2502,
+   "title": "M Cut™",
+   "price": 3600,
+   "duration": 26,
+   "display_order": 1,
+   "details": "Ylläpitävä hiustenleikkaus ilman suuria muutoksia. Sis. pesu ja viimeistely.",
+   "group_id": 105
+  },
+  {
+   "id": 2503,
+   "title": "M Cut Member™ 0 €",
+   "price": 3600,
+   "duration": 25,
+   "display_order": 2,
+   "details": "Hiustenleikkaus,pesu ja viimeistely jäsenelle.",
+   "group_id": 102
+  },
+  {
+   "id": 2504,
+   "title": "M Cut Junior™",
+   "price": 2800,
+   "duration": 20,
+   "display_order": 4,
+   "details": "Hiustenleikkaus ja pesu, alle 12v.",
+   "group_id": 105
+  },
+  {
+   "id": 2505,
+   "title": "M Cut Student™ (32,40 €)",
+   "price": 3600,
+   "duration": 25,
+   "display_order": 5,
+   "details": "Hiustenleikkaus,pesu ja viimeistely. (ovh. -10% ma-ke.) Koululaisille tai opiskelijakortilla.",
+   "group_id": 105
+  },
+  {
+   "id": 2506,
+   "title": "M Buzz Cut™",
+   "price": 2500,
+   "duration": 20,
+   "display_order": 3,
+   "details": "Koko pään koneajo tasamittaan, sis. pesu",
+   "group_id": 105
+  },
+  {
+   "id": 2510,
+   "title": "M Beard™ parranmuotoilu",
+   "price": 2400,
+   "duration": 16,
+   "display_order": 6,
+   "details": "Parranmuotoilu luonnollisia kasvurajoja mukaillen. Rajaukset koneella. (Halutessasi veitsirajauksen partaan, valitse lisäksi Razor -veitsirajaus +7 €)",
+   "group_id": 99
+  },
+  {
+   "id": 2511,
+   "title": "M Beard XL™ parranmuotoilu",
+   "price": 4600,
+   "duration": 40,
+   "display_order": 9,
+   "details": "Parranmuotoilu isolle parralle tai parralle jossa partarajoja  muokataan voimakkaammin ja persoonallisesti parran kasvualueella. Sisältää rentouttavat lämpimät pyyhkeet.",
+   "group_id": 99
+  },
+  {
+   "id": 2512,
+   "title": "M Special Shave™",
+   "price": 4600,
+   "duration": 40,
+   "display_order": 5,
+   "details": "Parranajo veitsellä sisältäen kasvohieronnan ja lämpimät hauteet.",
+   "group_id": 99
+  },
+  {
+   "id": 2513,
+   "title": "M Color™",
+   "price": 6500,
+   "duration": 50,
+   "display_order": 11,
+   "details": "Perinteiset nopeat värikäsittelyt. Luonnollinen lopputulos ilman aktiivista ylläpitoa. Hinnat alkaen:",
+   "group_id": 100
+  },
+  {
+   "id": 2514,
+   "title": "M Special Color™",
+   "price": 8500,
+   "duration": 90,
+   "display_order": 11,
+   "details": "Vaativammat värikäsittelyt ja isommat muutokset, kun haluat esimerkiksi vaalentaa hiuksia tai peittää harmaita. Hinnat alkaen",
+   "group_id": 100
+  },
+  {
+   "id": 2518,
+   "title": "M Style™",
+   "price": 2500,
+   "duration": 15,
+   "display_order": 14,
+   "details": "Hiusten pesu, kuivaus ja viimeistely tuottein.",
+   "group_id": 45
+  },
+  {
+   "id": 3047,
+   "title": "M Cut XL™",
+   "price": 4500,
+   "duration": 40,
+   "display_order": 2,
+   "details": "Laaja hiustenleikkaus esim. hiusten huomattavaan lyhentämiseen, mallinmuutoksiin ja teknisesti vaativampiin malleihin. Sis. pesu ja viimeistely.",
+   "group_id": 105
+  },
+  {
+   "id": 3347,
+   "title": "M Premium Cut",
+   "price": 4600,
+   "duration": 36,
+   "display_order": 1,
+   "details": "M Cut -hiustenleikkaus pidennetyllä päähieronnalla ja hiusten veitsirajauksella",
+   "group_id": 105
+  },
+  {
+   "id": 3348,
+   "title": "M Premium Cut XL",
+   "price": 5400,
+   "duration": 50,
+   "display_order": 1,
+   "details": "M Cut XL -hiustenleikkaus pidennetyllä päähieronnalla ja hiusten veitsirajauksella",
+   "group_id": 105
+  }
+ ],
+ "queues": [
+  {
+   "barber": {
+    "id": 851298,
+    "name": "Annika Turpeinen",
+    "has_image": true,
+    "image": "https://suomi.mroompos.com/files/mroom/userPhoto/851298.png",
+    "avatar_active": false,
+    "has_avatar": false,
+    "avatar": ""
+   },
+   "queue_open": true,
+   "wait_time": 136
+  },
+  {
+   "barber": {
+    "id": 1,
+    "name": "Testi",
+    "has_image": false,
+    "avatar_active": true,
+    "has_avatar": true,
+    "avatar": "https://suomi.mroompos.com/a.png"
+   },
+   "queue_open": false,
+   "wait_time": 0
+  }
+ ]
+}

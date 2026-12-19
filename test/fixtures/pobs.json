@@ -1,0 +1,152 @@
+[
+ {
+  "phone": "0503049899",
+  "email": "riihimaki@mroom.fi",
+  "postoffice": "Riihimäki",
+  "details": "M Room Riihimäki on ilman ajanvarausta toimiva parturi miehille.Palveluihin kuuluu hiustenleikkaukset, miehiset värjäykset sekä parranajot.Liikkeemme löydät Keskuskadulta osuuspankkia vastapäätä. Autolla saapuessasi, voit jättää sen näppärästi parkkiin kadun varrelle tai Granitin aukiolle.Tervetuloa parturiin!",
+  "postalcode": "11100",
+  "address": "Keskuskatu 9 A 1",
+  "city": "Riihimäki",
+  "closing_soon": false,
+  "id": 72,
+  "image": "https://suomi.mroompos.com/files/pob_images/Riihim%C3%A4ki-2.jpg",
+  "location": {
+   "latitude": "60.738494",
+   "longitude": "24.773446"
+  },
+  "name": "Keskuskatu",
+  "open": true,
+  "open_times": [
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "monday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "tuesday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "wednesday"
+   },
+   {
+    "open": "09:00:00",
+    "close": "15:00:00",
+    "weekday": "saturday"
+   }
+  ],
+  "queue_info": {
+   "queue_employees": 2,
+   "clients_in_queue": "7",
+   "clients_in_service": "2"
+  },
+  "queue_state": "open",
+  "service_time_estimates": [
+   {
+    "count": 0,
+    "created": "2026-12-19T12:00:00",
+    "global_type": "gold",
+    "overtime": false,
+    "priority": 2,
+    "time": "2026-12-19T12:00:00",
+    "wait_time": 137
+   }
+  ],
+  "shortest_queue": {
+   "barber": {
+    "id": 851298,
+    "name": "Annika Turpeinen",
+    "description": "",
+    "has_image": true,
+    "has_avatar": false,
+    "image": "https://suomi.mroompos.com/files/mroom/userPhoto/851298.png",
+    "avatar": "",
+    "avatar_active": false
+   },
+   "wait_time": 136
+  }
+ },
+ {
+  "phone": "0504776516",
+  "email": "hyvinkaa@mroom.fi",
+  "postoffice": "Hyvinkää",
+  "details": "Tervetuloa Hyvinkään M Room -liikkeeseen nauttimaan ensiluokkaisesta parturikokemuksesta ja nautinnollisista lisäpalveluista. Löydät meidät tutusta osoitteesta Uudenmaankadulta.",
+  "postalcode": "00580",
+  "address": "Uudenmaankatu 5-9",
+  "city": "Hyvinkää",
+  "closing_soon": false,
+  "id": 97,
+  "image": "https://suomi.mroompos.com/files/pob_images/Hyvink%C3%A4%C3%A4.jpg",
+  "location": {
+   "latitude": "60.628756",
+   "longitude": "24.856345"
+  },
+  "name": "Uudenmaankatu",
+  "open": true,
+  "open_times": [
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "monday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "tuesday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "wednesday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "thursday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "friday"
+   },
+   {
+    "open": "09:00:00",
+    "close": "17:00:00",
+    "weekday": "saturday"
+   }
+  ],
+  "queue_info": {
+   "queue_employees": 1,
+   "clients_in_queue": "0",
+   "clients_in_service": "0"
+  },
+  "queue_state": "open",
+  "service_time_estimates": [
+   {
+    "count": 0,
+    "created": "2026-12-19T12:00:00",
+    "global_type": "gold",
+    "overtime": false,
+    "priority": 2,
+    "time": "2026-12-19T12:00:00",
+    "wait_time": 12
+   }
+  ],
+  "shortest_queue": {
+   "barber": {
+    "id": 839964,
+    "name": "Maria Kallela",
+    "description": "Olen tarkka, huolellinen ja teen kaikkia parturin hommia. Suosikkini ovat klassiset mallit. 💇 Minut löytää yleensä Hyvinkään M Roomista. 🖤 Puhun englantia ja suomea 🤝 Tervetuloa 🤩",
+    "has_image": true,
+    "has_avatar": true,
+    "image": "https://suomi.mroompos.com/files/mroom/userPhoto/839964.png",
+    "avatar": "https://suomi.mroompos.com/files/mroom/userPhoto/avatar_839964.png",
+    "avatar_active": false
+   },
+   "wait_time": 12
+  }
+ }
+]
