@@ -312,6 +312,7 @@ function lockToShop(shop) {
 // ---------- views ----------
 
 const app = document.getElementById("app");
+const setView = (...nodes) => app.replaceChildren(...nodes.flat().filter(Boolean));
 let timer = null;
 let installEvent = null;
 
@@ -326,7 +327,7 @@ function isStandalone() {
 }
 
 function message(text, retry) {
-  app.replaceChildren(
+  setView(
     h("div", { class: "message", role: "status" }, h("p", {}, text), retry ? h("button", { type: "button", onclick: retry }, t("retry")) : null),
   );
 }
@@ -334,7 +335,7 @@ function message(text, retry) {
 async function showPicker() {
   clearInterval(timer);
   document.title = "M Room -jono";
-  app.replaceChildren(h("p", { class: "loading" }, t("loading")));
+  setView(h("p", { class: "loading" }, t("loading")));
   let data;
   try {
     data = await getJson(API_URL);
@@ -391,7 +392,7 @@ async function showPicker() {
     );
   });
 
-  app.replaceChildren(
+  setView(
     h("header", { class: "top" }, h("p", { class: "brand" }, "M Room"), h("h1", {}, t("pick_title"))),
     h("p", { class: "intro" }, t("pick_intro")),
     h("div", { class: "pick-tools" }, search, nearBtn),
@@ -417,7 +418,7 @@ function formatKm(km) {
 async function showShop(id) {
   const cached = readCache(id);
   if (cached) renderShop(cached, { stale: true });
-  else app.replaceChildren(h("p", { class: "loading" }, t("loading")));
+  else setView(h("p", { class: "loading" }, t("loading")));
   await refreshShop(id);
   clearInterval(timer);
   timer = setInterval(() => document.visibilityState === "visible" && refreshShop(id), REFRESH_MS);
@@ -431,7 +432,7 @@ async function refreshShop(id) {
   } catch (err) {
     if (err.notFound) {
       localStorage.removeItem(STORE_KEY);
-      app.replaceChildren(
+      setView(
         h("div", { class: "message" }, h("p", {}, t("not_found")), h("a", { href: "./?pick=1", class: "button" }, t("change"))),
       );
       return;
@@ -481,7 +482,7 @@ function renderShop(data, { stale = false, offline = false } = {}) {
     ? h("a", { class: "button join", href: `https://my.mroom.com/barbershop/${s.id}`, target: "_blank", rel: "noopener" }, t("join"))
     : null;
 
-  app.replaceChildren(
+  setView(
     h(
       "header",
       { class: "top" },
@@ -650,11 +651,27 @@ function installSection(s) {
 }
 
 function footer() {
+  const ext = { target: "_blank", rel: "noopener" };
   return h(
     "footer",
     {},
-    h("p", {}, t("unofficial")),
-    h("p", {}, h("a", { href: "https://www.buymeacoffee.com/pilcq", target: "_blank", rel: "noopener" }, `☕ ${t("coffee")}`), " · ", h("a", { href: "https://github.com/PilcQ/mroom-app", target: "_blank", rel: "noopener" }, "PilcQ")),
+    h("p", { class: "about" }, t("unofficial")),
+    h(
+      "div",
+      { class: "signature" },
+      h("a", { class: "kulppa", href: "https://www.kulppalabs.fi/", ...ext }, h("img", { src: "kulppa-labs.svg", alt: "Kulppa Labs", width: 34, height: 34 })),
+      h(
+        "a",
+        { class: "maker", href: "https://github.com/PilcQ/mroom-app", ...ext },
+        h(
+          "picture",
+          {},
+          h("source", { srcset: "made-by-pilcq-dark.svg", media: "(prefers-color-scheme: dark)" }),
+          h("img", { src: "made-by-pilcq.svg", alt: "made by PilcQ", height: 30 }),
+        ),
+      ),
+      h("a", { class: "coffee", href: "https://buymeacoffee.com/pilcq", ...ext }, h("img", { src: "buy-me-a-coffee.png", alt: t("coffee"), width: 28, height: 28 })),
+    ),
   );
 }
 
