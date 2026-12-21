@@ -95,12 +95,13 @@ function detail(shop) {
     details: shop.details || "",
     image: shop.image || null,
     closing_soon: !!shop.closing_soon,
-    shortest: sq.barber && sq.barber.id ? { barber: sq.barber.name, wait: num(sq.wait_time) } : null,
+    shortest: sq.barber && sq.barber.id ? { barber: sq.barber.name || sq.barber.full_name || "", wait: num(sq.wait_time) } : null,
     queues: (shop.queues || [])
       .filter((q) => q && q.barber && q.barber.id)
       .map((q) => ({
         id: q.barber.id,
-        name: q.barber.name,
+        // The shop's queues call it full_name, shortest_queue calls it name.
+        name: q.barber.full_name || q.barber.name || "",
         photo: photo(q.barber),
         open: !!q.queue_open,
         wait: num(q.wait_time),
