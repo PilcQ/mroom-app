@@ -41,6 +41,13 @@ function waitOf(shop) {
   return est.length ? num(est[0].wait_time) : null;
 }
 
+// M Room's own test shops (city "M Company") are not real shops.
+const HIDDEN_CITIES = new Set(["m company"]);
+
+export function isHidden(shop) {
+  return HIDDEN_CITIES.has(String(shop.city || "").trim().toLowerCase());
+}
+
 function base(shop) {
   const q = shop.queue_info || {};
   const loc = shop.location || {};
@@ -131,5 +138,5 @@ export async function handle(request, fetchImpl = fetch) {
   const data = await res.json();
   const now = new Date().toISOString();
   if (shop) return json({ updated: now, shop: detail(data) });
-  return json({ updated: now, shops: data.map(base) }, 200, 60);
+  return json({ updated: now, shops: data.filter((s) => !isHidden(s)).map(base) }, 200, 60);
 }

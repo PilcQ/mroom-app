@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { isHidden } from "../supabase/functions/mroom/handler.mjs";
 
 const SRC = "app";
 const DIST = "dist";
@@ -27,7 +28,7 @@ for (const f of readdirSync(SRC)) {
 const base = JSON.parse(readFileSync(join(SRC, "manifest.webmanifest"), "utf8"));
 const res = await fetch(UPSTREAM, { headers: { Accept: "application/json" } });
 if (!res.ok) throw new Error(`M Room shop list: HTTP ${res.status}`);
-const shops = await res.json();
+const shops = (await res.json()).filter((s) => !isHidden(s));
 
 const cityCount = new Map();
 for (const s of shops) cityCount.set(s.city, (cityCount.get(s.city) || 0) + 1);

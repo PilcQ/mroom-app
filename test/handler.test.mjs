@@ -20,7 +20,9 @@ test("shop list is short and has CORS", async () => {
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("access-control-allow-origin"), "*");
   const body = await res.json();
+  // M Room's test shop (city "M Company") is left out.
   assert.equal(body.shops.length, 2);
+  assert.ok(!body.shops.some((s) => s.city === "M Company"));
   const r = body.shops.find((s) => s.id === 72);
   assert.equal(r.wait, 137);
   assert.equal(r.in_queue, 7);
