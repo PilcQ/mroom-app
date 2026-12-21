@@ -60,11 +60,12 @@ const T = {
     error: "Tietoja ei saatu haettua.",
     retry: "Yritä uudelleen",
     not_found: "Liikettä ei löytynyt.",
-    install_title: "Tallenna kotinäytölle",
-    install_ios: "Napauta Safarissa Jaa-painiketta ja valitse ”Lisää Koti-valikkoon”. Kuvake avaa aina {shop}.",
+    install_title: "Lisää puhelimen aloitusnäytölle",
+    install_ios: "Avaa Jaa-valikko ja valitse Lisää Koti-valikkoon. Kuvake avaa aina {shop}.",
     install_android: "Kuvake avaa aina {shop}.",
     install_btn: "Asenna",
-    install_other: "Avaa selaimen valikko ja valitse ”Lisää aloitusnäytölle” tai ”Asenna sovellus”. Kuvake avaa aina {shop}.",
+    install_other: "Avaa selaimen valikko ⋮ ja valitse Lisää aloitusnäytölle. Kuvake avaa aina {shop}.",
+    close: "Sulje",
     unofficial: "Epävirallinen sovellus. Tiedot: M Room.",
     coffee: "Tarjoa kahvi",
     duration: "{n} min",
@@ -120,11 +121,12 @@ const T = {
     error: "Could not load the data.",
     retry: "Try again",
     not_found: "Shop not found.",
-    install_title: "Add to home screen",
-    install_ios: "Tap Share in Safari and choose “Add to Home Screen”. The icon always opens {shop}.",
+    install_title: "Add to your home screen",
+    install_ios: "Open the Share menu and choose Add to Home Screen. The icon always opens {shop}.",
     install_android: "The icon always opens {shop}.",
     install_btn: "Install",
-    install_other: "Open the browser menu and choose “Add to Home screen” or “Install app”. The icon always opens {shop}.",
+    install_other: "Open the browser menu ⋮ and choose Add to Home screen. The icon always opens {shop}.",
+    close: "Close",
     unofficial: "Unofficial app. Data: M Room.",
     coffee: "Buy me a coffee",
     duration: "{n} min",
@@ -335,7 +337,10 @@ window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   installEvent = e;
   document.querySelectorAll(".install-btn").forEach((b) => (b.hidden = false));
+  const text = document.querySelector(".install-text");
+  if (text && text.dataset.shop) text.textContent = t("install_android", { shop: text.dataset.shop });
 });
+window.addEventListener("appinstalled", () => document.getElementById("install")?.remove());
 
 function isStandalone() {
   return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -528,6 +533,7 @@ function renderShop(data, { stale = false, offline = false } = {}) {
         h("button", { type: "button", class: "icon", "aria-label": t("refresh"), title: t("refresh"), onclick: () => refreshShop(String(s.id)) }, "↻"),
       ),
     ),
+    installBanner(s),
     hero,
     asleep ? null : stats,
     join,
@@ -536,7 +542,6 @@ function renderShop(data, { stale = false, offline = false } = {}) {
     contactSection(s),
     pricesSection(s, openDetails),
     aboutSection(s, openDetails),
-    isStandalone() ? null : installSection(s),
     h("p", { class: `updated ${offline ? "offline" : ""}` }, offline ? t("stale", { t: updated }) : stale ? t("loading") : t("updated", { t: updated })),
     h("p", { class: "change" }, h("a", { href: "./?pick=1" }, t("change"))),
     footer(),
@@ -680,24 +685,44 @@ function aboutSection(s, openDetails) {
   );
 }
 
-function installSection(s) {
+// Like the Sveitsi app: a small banner at the top, only on phones and tablets that have not
+// installed the app yet. Closing it is remembered.
+const INSTALL_CLOSED = "mroom-install-closed";
+const touch = matchMedia("(pointer: coarse)").matches;
+
+function installClosed() {
+  try {
+    return localStorage.getItem(INSTALL_CLOSED) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function installBanner(s) {
+  if (!touch || isStandalone() || installClosed()) return null;
   const name = `${s.city}, ${s.name}`;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const btn = h("button", { type: "button", class: "button install-btn", hidden: !installEvent }, t("install_btn"));
+  const text = ios ? t("install_ios", { shop: name }) : installEvent ? t("install_android", { shop: name }) : t("install_other", { shop: name });
+  const banner = h("section", { class: "install", id: "install" });
+  const btn = h("button", { type: "button", class: "install-btn", hidden: ios || !installEvent }, t("install_btn"));
   btn.addEventListener("click", async () => {
     if (!installEvent) return;
     installEvent.prompt();
     await installEvent.userChoice;
     installEvent = null;
-    btn.hidden = true;
+    banner.remove();
   });
-  return h(
-    "section",
-    { class: "panel install" },
-    h("h2", {}, t("install_title")),
-    h("p", {}, ios ? t("install_ios", { shop: name }) : installEvent ? t("install_android", { shop: name }) : t("install_other", { shop: name })),
-    ios ? null : btn,
-  );
+  const close = h("button", { type: "button", class: "install-close", "aria-label": t("close"), title: t("close") }, "×");
+  close.addEventListener("click", () => {
+    try {
+      localStorage.setItem(INSTALL_CLOSED, "1");
+    } catch {
+      /* private browsing */
+    }
+    banner.remove();
+  });
+  banner.append(h("div", {}, h("strong", {}, t("install_title")), h("span", { class: "install-text", "data-shop": name }, text)), btn, close);
+  return banner;
 }
 
 function footer() {
