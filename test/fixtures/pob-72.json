@@ -263,12 +263,12 @@
   {
    "barber": {
     "id": 851298,
-    "name": "Annika Turpeinen",
     "has_image": true,
     "image": "https://suomi.mroompos.com/files/mroom/userPhoto/851298.png",
     "avatar_active": false,
     "has_avatar": false,
-    "avatar": ""
+    "avatar": "",
+    "full_name": "Annika Turpeinen"
    },
    "queue_open": true,
    "wait_time": 136

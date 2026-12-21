@@ -257,7 +257,8 @@ function openStatus(shop, now = new Date()) {
 }
 
 function level(shop) {
-  if (shop.queue_state !== "open" || shop.wait === null) return "none";
+  // Before the doors open the queue can read open with a wait, but nobody can join yet.
+  if (shop.queue_state !== "open" || shop.wait === null || !openStatus(shop).open) return "none";
   if (shop.wait < GREEN_BELOW) return "green";
   if (shop.wait < YELLOW_BELOW) return "yellow";
   return "red";
@@ -478,13 +479,14 @@ function renderShop(data, { stale = false, offline = false } = {}) {
   lockToShop(s);
   const lvl = level(s);
   const status = openStatus(s);
-  const queueOpen = s.queue_state === "open";
+  // Join and the wait only while the doors are open: an early queue is just a guess.
+  const queueOpen = s.queue_state === "open" && status.open;
   const updated = nowClock(new Date(data.updated));
 
   const scrollY = window.scrollY;
   const openDetails = new Set([...app.querySelectorAll("details[open]")].map((d) => d.dataset.key));
 
-  const asleep = !status.open && !queueOpen;
+  const asleep = !status.open;
   const hero = asleep ? closedHero(status) : h(
     "section",
     { class: `hero ${lvl}` },
