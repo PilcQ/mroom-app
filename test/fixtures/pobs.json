@@ -148,5 +148,75 @@
    },
    "wait_time": 12
   }
+ },
+ {
+  "phone": "0503049899",
+  "email": "riihimaki@mroom.fi",
+  "postoffice": "Riihimäki",
+  "details": "M Room Riihimäki on ilman ajanvarausta toimiva parturi miehille.Palveluihin kuuluu hiustenleikkaukset, miehiset värjäykset sekä parranajot.Liikkeemme löydät Keskuskadulta osuuspankkia vastapäätä. Autolla saapuessasi, voit jättää sen näppärästi parkkiin kadun varrelle tai Granitin aukiolle.Tervetuloa parturiin!",
+  "postalcode": "11100",
+  "address": "testikatu 1",
+  "city": "M Company",
+  "closing_soon": false,
+  "id": 70,
+  "image": "https://suomi.mroompos.com/files/pob_images/Riihim%C3%A4ki-2.jpg",
+  "location": {
+   "latitude": "60.738494",
+   "longitude": "24.773446"
+  },
+  "name": "EVERMADE TESTI",
+  "open": true,
+  "open_times": [
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "monday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "tuesday"
+   },
+   {
+    "open": "10:00:00",
+    "close": "18:00:00",
+    "weekday": "wednesday"
+   },
+   {
+    "open": "09:00:00",
+    "close": "15:00:00",
+    "weekday": "saturday"
+   }
+  ],
+  "queue_info": {
+   "queue_employees": 2,
+   "clients_in_queue": "7",
+   "clients_in_service": "2"
+  },
+  "queue_state": "open",
+  "service_time_estimates": [
+   {
+    "count": 0,
+    "created": "2026-12-19T12:00:00",
+    "global_type": "gold",
+    "overtime": false,
+    "priority": 2,
+    "time": "2026-12-19T12:00:00",
+    "wait_time": 137
+   }
+  ],
+  "shortest_queue": {
+   "barber": {
+    "id": 851298,
+    "name": "Annika Turpeinen",
+    "description": "",
+    "has_image": true,
+    "has_avatar": false,
+    "image": "https://suomi.mroompos.com/files/mroom/userPhoto/851298.png",
+    "avatar": "",
+    "avatar_active": false
+   },
+   "wait_time": 136
+  }
  }
 ]
