@@ -1,4 +1,5 @@
 import { API_URL } from "./config.js?v=__V__";
+import { weeklyUsers } from "./users.js?v=__V__";
 
 const TZ = "Europe/Helsinki";
 const GREEN_BELOW = 20;
@@ -66,6 +67,8 @@ const T = {
     install_btn: "Asenna",
     install_other: "Avaa selaimen valikko ⋮ ja valitse Lisää aloitusnäytölle. Kuvake avaa aina {shop}.",
     close: "Sulje",
+    users_one: "≈ 1 käyttäjä viimeisen 7 päivän aikana",
+    users_many: "≈ {n} käyttäjää viimeisen 7 päivän aikana",
     unofficial: "Epävirallinen sovellus. Tiedot: M Room.",
     coffee: "Tarjoa kahvi",
     duration: "{n} min",
@@ -127,6 +130,8 @@ const T = {
     install_btn: "Install",
     install_other: "Open the browser menu ⋮ and choose Add to Home screen. The icon always opens {shop}.",
     close: "Close",
+    users_one: "≈ 1 user in the last 7 days",
+    users_many: "≈ {n} users in the last 7 days",
     unofficial: "Unofficial app. Data: M Room.",
     coffee: "Buy me a coffee",
     duration: "{n} min",
@@ -725,11 +730,20 @@ function installBanner(s) {
   return banner;
 }
 
+// Rough number of users in a rolling 7 days, the same counter as in the Sveitsi and Antell apps.
+let userCount = null;
+
+function usersText() {
+  if (!userCount) return "";
+  return t(userCount === 1 ? "users_one" : "users_many", { n: userCount.toLocaleString(LANG === "fi" ? "fi-FI" : "en") });
+}
+
 function footer() {
   const ext = { target: "_blank", rel: "noopener" };
   return h(
     "footer",
     {},
+    h("p", { class: "users", hidden: !userCount }, usersText()),
     h("p", { class: "about" }, t("unofficial")),
     h(
       "div",
@@ -770,3 +784,15 @@ if ("serviceWorker" in navigator) {
 }
 
 route();
+
+// Runs beside the page: the count must never slow the queue down or break it.
+weeklyUsers(localStorage)
+  .then((n) => {
+    if (!n) return;
+    userCount = n;
+    document.querySelectorAll(".users").forEach((el) => {
+      el.textContent = usersText();
+      el.hidden = false;
+    });
+  })
+  .catch(console.warn);

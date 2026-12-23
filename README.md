@@ -38,6 +38,7 @@ Liikkeen voi vaihtaa sivun alalaidan **Vaihda liike** -linkistä.
 
 - `app/`: staattinen sivusto (HTML, CSS, JavaScript, ei riippuvuuksia). GitHub Pages julkaisee sen.
 - `supabase/functions/mroom/`: pieni välityspalvelu (Supabase Edge Function). M Roomin julkinen jonorajapinta ei salli hakua selaimesta, joten välitys hakee tiedot, lisää CORS-otsakkeen ja karsii vastauksesta pois kaiken, mitä sovellus ei näytä.
+- `supabase/migrations/`: suuntaa-antava käyttäjälaskuri. Puhelin luo satunnaisen tunnisteen ja kertoo sen enintään kerran päivässä Supabaseen. Sivun alareunassa näkyy, montako eri laitetta on ollut käytössä viimeisen 7 päivän aikana. Tauluun ei tallenneta nimeä, IP-osoitetta tai valittua liikettä, ja yli viikon vanhat rivit poistetaan.
 - `tools/build.mjs`: rakentaa `dist/`-kansion ja tekee jokaiselle liikkeelle oman manifestin. Julkaisu ajetaan joka pushilla ja kerran viikossa, jotta uudet liikkeet saavat manifestin.
 
 ```sh
