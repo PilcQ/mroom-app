@@ -12,7 +12,7 @@ const UPSTREAM = "https://mcloud-backend-suomi.mroompos.com/pobs/";
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, "manifests"), { recursive: true });
 
-const stamped = ["index.html", "app.js", "sw.js", "style.css", "config.js", "users.js"];
+const stamped = ["index.html", "app.js", "sw.js", "style.css", "config.js", "users.js", "favorites.js"];
 const hash = createHash("sha256");
 for (const f of stamped) hash.update(readFileSync(join(SRC, f)));
 const version = hash.digest("hex").slice(0, 8);

@@ -12,8 +12,13 @@
 
 Yhden M Room -liikkeen jonotilanne puhelimen kotinäytöllä. Valitse liike kerran, tallenna sivu kotinäytölle, ja kuvake avaa aina saman liikkeen tiedot. Epävirallinen, ei M Roomin tekemä.
 
+<img src="images/sovellus.png" width="300" alt="Sovellus: suosikkiliikkeet ja niiden odotusajat yläreunassa, valitun liikkeen odotusaika 12 minuuttia ja parturit">
+
+Kuvassa on esimerkkitietoja.
+
 ## Mitä näkyy
 
+- **Suosikkiliikkeet** yläreunassa ja kunkin odotusaika vierekkäin. Lisää liike suosikkeihin tähdestä
 - Arvioitu odotusaika isolla, värinä vihreä (alle 20 min), keltainen (alle 60 min) tai punainen
 - Auki, sulkeutuu pian tai suljettu, ja milloin liike seuraavaksi aukeaa
 - Jonossa, palveltavana ja partureita töissä

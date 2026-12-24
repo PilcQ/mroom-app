@@ -1,6 +1,6 @@
 // Offline shell: the app opens without network and shows the last saved queue data.
 const CACHE = "mroom-__V__";
-const SHELL = ["./", "index.html", "style.css?v=__V__", "app.js?v=__V__", "config.js?v=__V__", "users.js?v=__V__", "manifest.webmanifest", "icon-192.png"];
+const SHELL = ["./", "index.html", "style.css?v=__V__", "app.js?v=__V__", "config.js?v=__V__", "users.js?v=__V__", "favorites.js?v=__V__", "manifest.webmanifest", "icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

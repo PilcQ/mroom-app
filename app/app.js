@@ -1,4 +1,5 @@
 import { API_URL } from "./config.js?v=__V__";
+import { isFavorite, readFavorites, showRow, toggleFavorite } from "./favorites.js?v=__V__";
 import { weeklyUsers } from "./users.js?v=__V__";
 
 const TZ = "Europe/Helsinki";
@@ -23,6 +24,9 @@ const T = {
     locating: "Haetaan sijaintia…",
     no_location: "Sijaintia ei saatu.",
     change: "Vaihda liike",
+    favorites: "Suosikkiliikkeet",
+    add_favorite: "Lisää suosikkeihin",
+    remove_favorite: "Poista suosikeista",
     refresh: "Päivitä",
     min: "min",
     wait: "Arvioitu odotus",
@@ -86,6 +90,9 @@ const T = {
     locating: "Locating…",
     no_location: "Location not available.",
     change: "Change shop",
+    favorites: "Favourite shops",
+    add_favorite: "Add to favourites",
+    remove_favorite: "Remove from favourites",
     refresh: "Refresh",
     min: "min",
     wait: "Estimated wait",
@@ -331,6 +338,71 @@ function lockToShop(shop) {
   document.querySelector('link[rel="manifest"]')?.setAttribute("href", `manifests/${shop.id}.webmanifest`);
 }
 
+// ---------- favourite shops ----------
+
+let favorites = readFavorites({ getItem: (k) => localStorage.getItem(k) });
+let favoriteShops = new Map(); // latest queue data of all shops, by id
+
+const STAR = "M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z";
+
+function starButton(s) {
+  const saved = isFavorite(favorites, s.id);
+  const label = t(saved ? "remove_favorite" : "add_favorite");
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", STAR);
+  svg.append(path);
+  const btn = h("button", { type: "button", class: `icon star ${saved ? "saved" : ""}`, "aria-label": label, title: label }, svg);
+  btn.addEventListener("click", () => {
+    favorites = toggleFavorite({ setItem: (k, v) => localStorage.setItem(k, v) }, favorites, s);
+    const next = starButton(s);
+    btn.replaceWith(next);
+    next.focus({ preventScroll: true });
+    drawFavorites(s.id);
+    refreshFavorites(s.id);
+  });
+  return btn;
+}
+
+/** One chip per favourite with its own wait, so the queues can be compared without opening each shop. */
+function favoritesRow(currentId) {
+  const chips = favorites.map((f) => {
+    const s = favoriteShops.get(f.id);
+    const lvl = s ? level(s) : "none";
+    const wait = !s ? "" : lvl === "none" ? t("closed").toLowerCase() : `${s.wait} ${t("min")}`;
+    const current = f.id === String(currentId);
+    return h(
+      "a",
+      { class: `fav ${lvl}`, href: `?shop=${f.id}`, "aria-current": current ? "page" : null },
+      h("strong", {}, f.name),
+      h("span", {}, wait || f.city),
+    );
+  });
+  return h("nav", { id: "favorites", class: "favorites", "aria-label": t("favorites"), hidden: !showRow(favorites, currentId) }, chips);
+}
+
+function drawFavorites(currentId) {
+  const old = document.getElementById("favorites");
+  if (!old) return;
+  const x = old.scrollLeft;
+  const next = favoritesRow(currentId);
+  old.replaceWith(next);
+  next.scrollLeft = x;
+}
+
+async function refreshFavorites(currentId) {
+  if (!showRow(favorites, currentId)) return;
+  try {
+    const { shops } = await getJson(API_URL);
+    favoriteShops = new Map(shops.map((s) => [String(s.id), s]));
+  } catch {
+    favoriteShops = new Map(); // an old wait would mislead, the names stay
+  }
+  drawFavorites(currentId);
+}
+
 // ---------- views ----------
 
 const app = document.getElementById("app");
@@ -470,6 +542,7 @@ async function refreshShop(id) {
     const data = await getJson(`${API_URL}?shop=${encodeURIComponent(id)}`);
     writeCache(id, data);
     renderShop(data);
+    refreshFavorites(id);
   } catch (err) {
     if (err.notFound) {
       localStorage.removeItem(STORE_KEY);
@@ -525,16 +598,22 @@ function renderShop(data, { stale = false, offline = false } = {}) {
     ? h("a", { class: "button join", href: `https://my.mroom.com/barbershop/${s.id}`, target: "_blank", rel: "noopener" }, t("join"))
     : null;
 
+  const favX = document.getElementById("favorites")?.scrollLeft || 0;
+  // The shown shop's own data is always the newest.
+  if (favoriteShops.has(String(s.id)) && !offline && !stale) favoriteShops.set(String(s.id), s);
+
   setView(
+    favoritesRow(s.id),
     h(
       "header",
-      { class: "top" },
+      { class: "top shop" },
       h("p", { class: "brand" }, "M Room"),
       h("h1", {}, `${s.name}`),
       h("p", { class: "sub" }, `${s.address}, ${s.city}`),
       h(
         "div",
         { class: "top-actions" },
+        starButton(s),
         h("button", { type: "button", class: "icon", "aria-label": t("refresh"), title: t("refresh"), onclick: () => refreshShop(String(s.id)) }, "↻"),
       ),
     ),
@@ -552,6 +631,7 @@ function renderShop(data, { stale = false, offline = false } = {}) {
     footer(),
   );
   window.scrollTo(0, scrollY);
+  document.getElementById("favorites").scrollLeft = favX;
 }
 
 const OPENING_SOON_MIN = 60;
