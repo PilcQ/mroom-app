@@ -12,6 +12,10 @@
 
 Yhden M Room -liikkeen jonotilanne puhelimen kotinäytöllä. Valitse liike kerran, tallenna sivu kotinäytölle, ja kuvake avaa aina saman liikkeen tiedot. Epävirallinen, ei M Roomin tekemä.
 
+<img src="images/sovellus.png" width="300" alt="Sovellus: suosikkiliikkeet ja niiden odotusajat yläreunassa, valitun liikkeen odotusaika 12 minuuttia ja parturit">
+
+Kuvassa on esimerkkitietoja.
+
 ## Mitä näkyy
 
 - **Suosikkiliikkeet** yläreunassa ja kunkin odotusaika vierekkäin. Lisää liike suosikkeihin tähdestä
