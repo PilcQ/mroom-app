@@ -67,3 +67,13 @@ test("upstream down gives 502", async () => {
   });
   assert.equal(res.status, 502);
 });
+
+test("the request to M Room has a time limit, and a silent server is an upstream error", async () => {
+  let signal;
+  const res = await handle(new Request("https://x/?shop=72"), async (_url, init) => {
+    signal = init.signal;
+    throw new DOMException("timed out", "TimeoutError");
+  });
+  assert.ok(signal instanceof AbortSignal);
+  assert.equal(res.status, 502);
+});

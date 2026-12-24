@@ -13,18 +13,29 @@ self.addEventListener("activate", (e) => {
 });
 
 // Same-origin files: network first, cache as fallback. Queue data is never cached here.
+// A saved file is used when the network stays silent, so a bad connection cannot keep the app from opening.
+const TIMEOUT = 5000;
+
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: url.pathname.endsWith("/") || url.pathname.endsWith("index.html") }).then((r) => r || caches.match("index.html"))),
-  );
+  e.respondWith(networkFirst(e.request, url));
 });
+
+async function networkFirst(request, url) {
+  const page = url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
+  const saved = await caches.match(request, { ignoreSearch: page });
+  try {
+    // No limit without a saved copy: a slow answer is then better than none.
+    const res = await fetch(request, saved ? { signal: AbortSignal.timeout(TIMEOUT) } : {});
+    if (res.ok) {
+      const cache = await caches.open(CACHE);
+      await cache.put(request, res.clone());
+    }
+    return res;
+  } catch (err) {
+    const fallback = saved || (await caches.match("index.html"));
+    if (fallback) return fallback;
+    throw err;
+  }
+}
