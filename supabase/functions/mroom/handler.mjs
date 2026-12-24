@@ -117,6 +117,8 @@ function detail(shop) {
   };
 }
 
+const UPSTREAM_TIMEOUT = 8_000; // shorter than the app's own limit, so the app gets a clear error
+
 export async function handle(request, fetchImpl = fetch) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (request.method !== "GET") return json({ error: "method" }, 405, 0);
@@ -128,14 +130,19 @@ export async function handle(request, fetchImpl = fetch) {
   const path = shop ? `/pobs/${shop}/` : "/pobs/";
   let res;
   try {
-    res = await fetchImpl(UPSTREAM + path, { headers: { Accept: "application/json" } });
+    res = await fetchImpl(UPSTREAM + path, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) });
   } catch {
     return json({ error: "upstream" }, 502, 0);
   }
   if (res.status === 404 || (shop && res.status === 400)) return json({ error: "not_found" }, 404, 60);
   if (!res.ok) return json({ error: "upstream", status: res.status }, 502, 0);
 
-  const data = await res.json();
+  let data;
+  try {
+    data = await res.json(); // the time limit covers the body too
+  } catch {
+    return json({ error: "upstream" }, 502, 0);
+  }
   const now = new Date().toISOString();
   if (shop) return json({ updated: now, shop: detail(data) });
   return json({ updated: now, shops: data.filter((s) => !isHidden(s)).map(base) }, 200, 60);

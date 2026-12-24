@@ -26,7 +26,7 @@ for (const f of readdirSync(SRC)) {
 }
 
 const base = JSON.parse(readFileSync(join(SRC, "manifest.webmanifest"), "utf8"));
-const res = await fetch(UPSTREAM, { headers: { Accept: "application/json" } });
+const res = await fetch(UPSTREAM, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(30_000) });
 if (!res.ok) throw new Error(`M Room shop list: HTTP ${res.status}`);
 const shops = (await res.json()).filter((s) => !isHidden(s));
 

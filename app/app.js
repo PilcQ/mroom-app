@@ -285,8 +285,10 @@ function price(cents) {
 
 // ---------- data ----------
 
+const REQUEST_TIMEOUT = 12_000; // a silent server shows the saved queue or an error, not endless loading
+
 async function getJson(url) {
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(REQUEST_TIMEOUT) });
   if (res.status === 404) {
     const err = new Error("not_found");
     err.notFound = true;
