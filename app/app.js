@@ -833,7 +833,7 @@ function footer() {
       h("a", { class: "kulppa", href: "https://www.kulppalabs.fi/", ...ext }, h("img", { src: "kulppa-labs.svg", alt: "Kulppa Labs", width: 34, height: 34 })),
       h(
         "a",
-        { class: "maker", href: "https://github.com/PilcQ/mroom-app", ...ext },
+        { class: "maker", href: "https://www.kulppalabs.fi/info/", ...ext },
         h(
           "picture",
           {},
